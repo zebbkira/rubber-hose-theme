@@ -19,7 +19,31 @@
 
 ---
 
-## 🎬 Live Theme Highlights
+## 🎬 Full Experience: Paired with Companion Plugin (`Rubber Hose UI`)
+
+> **Why split Theme + Plugin?** Obsidian themes are CSS-only, while **[Rubber Hose UI](https://github.com/zebbkira/rubber-hose-obsidian)** adds all the living 1930s cartoon animations. Pairing both unlocks the complete experience below!
+
+![Rubber Hose Theme + Plugin Full Showcase](https://raw.githubusercontent.com/zebbkira/rubber-hose-obsidian/main/assets/hero-showcase.gif)
+
+| 🖋️ Fountain Pen Caret | 🎺 Selection Trombone (`TOOT!`) |
+| :---: | :---: |
+| ![Fountain Pen Caret](https://raw.githubusercontent.com/zebbkira/rubber-hose-obsidian/main/assets/pen-caret.gif) | ![Selection Trombone](https://raw.githubusercontent.com/zebbkira/rubber-hose-obsidian/main/assets/selection-trombone.gif) |
+| **Trigger**: Type in Markdown or any input — hops & splashes ink | **Trigger**: Highlight text — brass slide extends with live word count |
+
+<div align="center">
+
+![Markdown Pops SPLAT CLICK BOP POP](https://raw.githubusercontent.com/zebbkira/rubber-hose-obsidian/main/assets/markdown-pops.gif)
+
+*☑️ Task Checkbox `SPLAT!` · 💡 Reading/Editing View Toggle (`Ctrl+E`) `CLICK!` · 🔴 Fold Heading/Callout `BOP!` · ⭐ Tag/Link `POP!`*
+*Plus 🍞 Code Copy Mini-Toaster (`DING!`), 🌡️ Sweating Reading Thermometer (`PHEW!`), and 📁 Living Folder Tabs!*
+
+👉 **[Get the Companion Plugin `Rubber Hose UI` →](https://github.com/zebbkira/rubber-hose-obsidian)** (BRAT URL: `https://github.com/zebbkira/rubber-hose-obsidian`)
+
+</div>
+
+---
+
+## 🎨 Standalone Theme Highlights (Pure CSS — Works Out of the Box)
 
 ![H2 Radio Smiley Fold & Light/Dark Mode Demo](./assets/theme-showcase.gif)
 

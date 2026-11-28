@@ -19,7 +19,31 @@
 
 ---
 
-## 🎬 动态效果预览
+## 🎬 完整形态：搭配伴生插件「Rubber Hose UI」动效全开
+
+> **为什么拆成主题 + 插件？** Obsidian 官方主题仅允许纯 CSS，所有钢笔、长号、烤面包机、温度计和点击弹跳动画由伴生插件 **[Rubber Hose UI](https://github.com/zebbkira/rubber-hose-obsidian)** 提供。**主题 + 插件成套安装**后，你的笔记库就会变成下面这样活灵活现：
+
+![Rubber Hose 主题 + 插件全景动效演示](https://raw.githubusercontent.com/zebbkira/rubber-hose-obsidian/main/assets/hero-showcase.gif)
+
+| 🖋️ 钢笔光标 · 打字蹦跳甩墨 | 🎺 划词长号 · 吹音符 + 实时字数 (`TOOT!`) |
+| :---: | :---: |
+| ![钢笔光标动效](https://raw.githubusercontent.com/zebbkira/rubber-hose-obsidian/main/assets/pen-caret.gif) | ![划词选字长号动效](https://raw.githubusercontent.com/zebbkira/rubber-hose-obsidian/main/assets/selection-trombone.gif) |
+| **触发**：正文或任意输入框敲字，钢笔踩在光标上跳跃甩墨 | **触发**：拖选/框选文字，滑管随字数伸缩并吹出音符，松手 1.8s 淡出 |
+
+<div align="center">
+
+![Markdown 交互弹出四连演示](https://raw.githubusercontent.com/zebbkira/rubber-hose-obsidian/main/assets/markdown-pops.gif)
+
+*☑️ 任务打勾 `SPLAT!` · 💡 切换阅读/编辑视图 (`Ctrl+E`) 发光灯泡 `CLICK!` · 🔴 折叠标题/Callout 红圆顶 `BOP!` · ⭐ 标签/双链小黄星 `POP!`*
+*更有 🍞 代码块复制迷你烤面包机 (`DING!`)、🌡️ 长文阅读流汗温度计 (`PHEW!`) 与 📁 会笑会踢腿的活体标签页！*
+
+👉 **[前往安装伴生插件 Rubber Hose UI →](https://github.com/zebbkira/rubber-hose-obsidian)**（BRAT 一键安装地址：`https://github.com/zebbkira/rubber-hose-obsidian`）
+
+</div>
+
+---
+
+## 🎨 仅装主题即可拥有的视觉亮点（纯 CSS 离线生效）
 
 ![二级标题笑脸折叠打盹与亮暗主题切换演示](./assets/theme-showcase.gif)
 
