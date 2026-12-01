@@ -659,24 +659,28 @@ body.theme-light:not(.rh-vignette-off)::after {
    ========================================================================== */
 /* CRITICAL: On Windows/Linux hidden-frame mode, .titlebar sits OVER the tab strip
    and MUST remain transparent so tabs remain visible and clickable.
-   Also preserve -webkit-app-region: drag on empty header/sky areas so the window remains draggable! */
-body.is-hidden-frameless .titlebar {
+   Also force -webkit-app-region / app-region: drag on empty header & sky areas! */
+body.is-hidden-frameless:not(.is-fullscreen) .titlebar {
   background-color: transparent !important;
-  -webkit-app-region: drag;
+  -webkit-app-region: drag !important;
+  app-region: drag !important;
 }
 
-body.is-hidden-frameless .workspace-tab-header-container,
-body.is-hidden-frameless .workspace-tab-header-container-inner {
-  -webkit-app-region: drag;
+body:not(.is-fullscreen) .workspace-tab-header-container,
+body:not(.is-fullscreen) .workspace-tab-header-container-inner,
+body:not(.is-fullscreen) .workspace-tab-header-spacer {
+  -webkit-app-region: drag !important;
+  app-region: drag !important;
 }
 
-body.is-hidden-frameless .workspace-tab-header,
-body.is-hidden-frameless .workspace-tab-header-new-tab,
-body.is-hidden-frameless .workspace-tab-header-tab-list,
-body.is-hidden-frameless .sidebar-toggle-button,
-body.is-hidden-frameless .clickable-icon,
-body.is-hidden-frameless .titlebar-button {
-  -webkit-app-region: no-drag;
+body:not(.is-fullscreen) .workspace-tab-header,
+body:not(.is-fullscreen) .workspace-tab-header-new-tab,
+body:not(.is-fullscreen) .workspace-tab-header-tab-list,
+body:not(.is-fullscreen) .sidebar-toggle-button,
+body:not(.is-fullscreen) .workspace-tab-header-container .clickable-icon,
+body:not(.is-fullscreen) .titlebar-button {
+  -webkit-app-region: no-drag !important;
+  app-region: no-drag !important;
 }
 
 body.is-frameless:not(.is-translucent):not(.is-hidden-frameless):not(.is-fullscreen) .titlebar {
@@ -753,33 +757,27 @@ body {
 .mod-root .workspace-tab-header-container {
   position: relative;
   height: var(--header-height);
-  padding-top: 0 !important;
+  padding-top: 24px !important;
   padding-bottom: 8px !important;
   align-items: flex-end;
   overflow: visible !important;
   border-bottom: 2px solid var(--rh-ink) !important;
   box-shadow: none !important;
-}
-
-/* Continuous unbroken blue-grey rail across the entire main tab bar (under tabs, +, dropdown & sidebar button!) */
-.mod-root .workspace-tab-header-container::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 8px;
-  background-color: var(--rh-blue-soft);
-  border-top: 2px solid var(--rh-ink);
-  box-sizing: border-box;
-  pointer-events: none;
-  z-index: 4;
+  /* Continuous unbroken blue-grey rail drawn directly on container (avoids ::after collision with Obsidian tab-drag indicator!) */
+  background-image: linear-gradient(
+    to top,
+    var(--rh-blue-soft) 0px,
+    var(--rh-blue-soft) 6px,
+    var(--rh-ink) 6px,
+    var(--rh-ink) 8px,
+    transparent 8px
+  ) !important;
 }
 
 .mod-root .workspace-tabs .workspace-tab-header-container-inner,
 .mod-root .workspace-tab-header-container-inner {
-  height: 100% !important;
-  padding-top: 24px !important;
+  height: auto !important;
+  padding-top: 0 !important;
   padding-bottom: 0 !important;
   align-items: flex-end !important;
   overflow: visible !important;
