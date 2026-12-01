@@ -658,9 +658,25 @@ body.theme-light:not(.rh-vignette-off)::after {
    5. Window Chrome, Titlebar, Ribbon & Folder-Style Tabs
    ========================================================================== */
 /* CRITICAL: On Windows/Linux hidden-frame mode, .titlebar sits OVER the tab strip
-   and MUST remain transparent so tabs remain visible and clickable. */
+   and MUST remain transparent so tabs remain visible and clickable.
+   Also preserve -webkit-app-region: drag on empty header/sky areas so the window remains draggable! */
 body.is-hidden-frameless .titlebar {
   background-color: transparent !important;
+  -webkit-app-region: drag;
+}
+
+body.is-hidden-frameless .workspace-tab-header-container,
+body.is-hidden-frameless .workspace-tab-header-container-inner {
+  -webkit-app-region: drag;
+}
+
+body.is-hidden-frameless .workspace-tab-header,
+body.is-hidden-frameless .workspace-tab-header-new-tab,
+body.is-hidden-frameless .workspace-tab-header-tab-list,
+body.is-hidden-frameless .sidebar-toggle-button,
+body.is-hidden-frameless .clickable-icon,
+body.is-hidden-frameless .titlebar-button {
+  -webkit-app-region: no-drag;
 }
 
 body.is-frameless:not(.is-translucent):not(.is-hidden-frameless):not(.is-fullscreen) .titlebar {
