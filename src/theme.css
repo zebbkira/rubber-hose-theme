@@ -131,6 +131,13 @@ settings:
     type: class-toggle
     default: false
   -
+    id: rh-tab-classic
+    title: 标签页切回经典文件夹外观（关闭复古电视机框）
+    title.en: Use Classic Tab Style (Disable Retro TV Frame)
+    description: 默认将当前激活标签渲染成 1930s 复古 CRT 小电视机（含木纹边框、荧光屏扫描线与调台旋钮）
+    type: class-toggle
+    default: false
+  -
     id: rh-typo-mono
     title: 关闭标题与加粗彩色分层
     title.en: Monochrome Headings & Bold
@@ -859,7 +866,22 @@ body {
   background-color: rgba(251, 231, 192, 0.55) !important;
 }
 
-/* Active living folder tab standing up in warm golden cream (matches tab-0.webp seamlessly!) */
+@keyframes rh-tv-tune {
+  0% {
+    transform: translateY(3px) scaleY(0.92);
+    filter: brightness(1.32) contrast(1.15);
+  }
+  45% {
+    transform: translateY(-1.5px) scaleY(1.04);
+    filter: brightness(1.08);
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+    filter: none;
+  }
+}
+
+/* Active living folder tab — 1930s Retro CRT TV Cabinet (default) */
 .workspace-tab-header.is-active {
   background-color: var(--rh-cream) !important;
   border: 2px solid var(--rh-ink) !important;
@@ -878,19 +900,85 @@ body {
   box-shadow: none !important;
 }
 
-.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner {
+/* Classic folder tab style (when rh-tab-classic is enabled) */
+body.rh-tab-classic .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner {
   padding-top: 5px;
 }
 
-.theme-light .mod-root .workspace-tab-header.is-active {
+body.rh-tab-classic.theme-light .mod-root .workspace-tab-header.is-active {
   background-color: #f8d692 !important;
   border: 2.5px solid var(--rh-ink) !important;
   border-bottom: none !important;
   box-shadow: none !important;
 }
 
-.workspace-tab-header.is-active::before,
-.workspace-tab-header.is-active::after {
+body.rh-tab-classic .workspace-tab-header.is-active::before,
+body.rh-tab-classic .workspace-tab-header.is-active::after {
+  display: none !important;
+}
+
+/* Retro TV Cabinet + Glowing CRT Screen (default active tab look) */
+body:not(.rh-tab-classic) .mod-root .workspace-tab-header.is-active {
+  height: 37px;
+  padding: 4px 20px 4px 6px !important;
+  border-radius: 11px 11px 3px 3px !important;
+  background-color: #e2a44c !important;
+  background-image:
+    radial-gradient(circle at calc(100% - 10px) 11px, #fff3d6 1.6px, #251d16 1.8px, #251d16 3.5px, transparent 3.7px),
+    radial-gradient(circle at calc(100% - 10px) 23px, #e4472c 1.6px, #251d16 1.8px, #251d16 3.5px, transparent 3.7px),
+    linear-gradient(180deg, #ebb868 0%, #d99b44 100%) !important;
+  background-repeat: no-repeat !important;
+  border: 2.5px solid var(--rh-ink) !important;
+  border-bottom: none !important;
+  box-shadow: inset 0 1.5px 0 rgba(255, 248, 225, 0.65) !important;
+  animation: rh-tv-tune 0.28s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+body:not(.rh-tab-classic).theme-dark .mod-root .workspace-tab-header.is-active {
+  background-color: #4a3421 !important;
+  background-image:
+    radial-gradient(circle at calc(100% - 10px) 11px, #f5e2bc 1.6px, #19130e 1.8px, #19130e 3.5px, transparent 3.7px),
+    radial-gradient(circle at calc(100% - 10px) 23px, #f0694f 1.6px, #19130e 1.8px, #19130e 3.5px, transparent 3.7px),
+    linear-gradient(180deg, #563e28 0%, #3d2a1b 100%) !important;
+  box-shadow: inset 0 1.5px 0 rgba(245, 226, 188, 0.22) !important;
+}
+
+body:not(.rh-tab-classic) .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner {
+  height: 100% !important;
+  padding: 0 7px !important;
+  border-radius: 8px !important;
+  border: 2px solid var(--rh-ink) !important;
+  background-color: #fff7df !important;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, transparent 42%),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(37, 29, 22, 0.05) 0px,
+      rgba(37, 29, 22, 0.05) 1px,
+      transparent 1px,
+      transparent 3px
+    ) !important;
+  box-shadow:
+    inset 0 1.5px 3px rgba(37, 29, 22, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.5) !important;
+}
+
+body:not(.rh-tab-classic).theme-dark .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: #24302b !important;
+  background-image:
+    linear-gradient(135deg, rgba(168, 228, 198, 0.12) 0%, transparent 45%),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.18) 0px,
+      rgba(0, 0, 0, 0.18) 1px,
+      transparent 1px,
+      transparent 3px
+    ) !important;
+  color: #f5e2bc !important;
+}
+
+body:not(.rh-tab-classic) .mod-root .workspace-tab-header.is-active::before,
+body:not(.rh-tab-classic) .mod-root .workspace-tab-header.is-active::after {
   display: none !important;
 }
 
